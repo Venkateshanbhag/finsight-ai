@@ -1,0 +1,14 @@
+﻿.venv/
+**/.venv/
+venv/
+**/node_modules/
+**/dist/
+**/build/
+__pycache__/
+*.py[cod]
+*.db
+.env
+**/.env
+!backend/.env.example
+uploads/*
+!uploads/.gitkeep
