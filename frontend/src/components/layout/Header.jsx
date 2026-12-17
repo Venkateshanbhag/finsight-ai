@@ -1,6 +1,8 @@
-import { Moon, Sun, Bell, Search, Menu } from 'lucide-react'
+import { Moon, Sun, LogOut, Menu } from 'lucide-react'
 import { useTheme } from '@/context/ThemeContext'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { useAuth } from '@/context/AuthContext'
+import { useData } from '@/context/DataContext'
 
 const PAGE_TITLES = {
   '/dashboard': { title: 'Overview', subtitle: 'Financial performance at a glance' },
@@ -15,8 +17,17 @@ const PAGE_TITLES = {
 
 export default function Header({ onMenuToggle }) {
   const { theme, toggleTheme } = useTheme()
+  const { user, signOut } = useAuth()
+  const { clearData } = useData()
   const location = useLocation()
+  const navigate = useNavigate()
   const pageInfo = PAGE_TITLES[location.pathname] || { title: 'FinSight AI', subtitle: '' }
+
+  const handleSignOut = () => {
+    clearData()
+    signOut()
+    navigate('/', { replace: true })
+  }
 
   return (
     <header
@@ -53,6 +64,10 @@ export default function Header({ onMenuToggle }) {
 
       {/* Right: Actions */}
       <div className="flex items-center gap-2">
+        <span className="hidden sm:inline text-xs text-slate-500 max-w-40 truncate">{user?.email}</span>
+        <button onClick={handleSignOut} className="btn btn-ghost p-2.5 rounded-xl" aria-label="Sign out" title="Sign out">
+          <LogOut size={18} style={{ color: 'var(--text-secondary)' }} />
+        </button>
         {/* Theme Toggle */}
         <button
           id="theme-toggle"

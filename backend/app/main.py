@@ -2,13 +2,14 @@ import logging
 import os
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app.config import get_settings
 from app.database import init_db
-from app.api import upload, dashboard, ai_analyst, forecasting, anomaly, reports
+from app.api import upload, dashboard, ai_analyst, forecasting, anomaly, reports, auth
+from app.services.auth_service import get_current_user
 
 settings = get_settings()
 
@@ -48,12 +49,43 @@ app.add_middleware(
 )
 
 # Routers
-app.include_router(upload.router, prefix="/api/upload", tags=["Upload"])
-app.include_router(dashboard.router, prefix="/api/dashboard", tags=["Dashboard"])
-app.include_router(ai_analyst.router, prefix="/api/ai", tags=["AI Analyst"])
-app.include_router(forecasting.router, prefix="/api/forecast", tags=["Forecasting"])
-app.include_router(anomaly.router, prefix="/api/anomaly", tags=["Anomaly Detection"])
-app.include_router(reports.router, prefix="/api/reports", tags=["Reports"])
+app.include_router(auth.router, prefix="/api/auth", tags=["Authentication"])
+app.include_router(
+    upload.router,
+    prefix="/api/upload",
+    tags=["Upload"],
+    dependencies=[Depends(get_current_user)],
+)
+app.include_router(
+    dashboard.router,
+    prefix="/api/dashboard",
+    tags=["Dashboard"],
+    dependencies=[Depends(get_current_user)],
+)
+app.include_router(
+    ai_analyst.router,
+    prefix="/api/ai",
+    tags=["AI Analyst"],
+    dependencies=[Depends(get_current_user)],
+)
+app.include_router(
+    forecasting.router,
+    prefix="/api/forecast",
+    tags=["Forecasting"],
+    dependencies=[Depends(get_current_user)],
+)
+app.include_router(
+    anomaly.router,
+    prefix="/api/anomaly",
+    tags=["Anomaly Detection"],
+    dependencies=[Depends(get_current_user)],
+)
+app.include_router(
+    reports.router,
+    prefix="/api/reports",
+    tags=["Reports"],
+    dependencies=[Depends(get_current_user)],
+)
 
 
 @app.get("/", tags=["Health"])

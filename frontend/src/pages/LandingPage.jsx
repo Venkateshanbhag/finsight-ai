@@ -104,11 +104,11 @@ export default function LandingPage() {
           ))}
         </div>
         <div className="flex items-center gap-3">
-          <Link to="/dashboard" className="btn btn-ghost text-sm py-2 px-4">
+          <Link to="/login" className="btn btn-ghost text-sm py-2 px-4">
             Sign In
           </Link>
-          <Link to="/upload" className="btn btn-primary text-sm py-2 px-4">
-            Get Started
+          <Link to="/signup" className="btn btn-primary text-sm py-2 px-4">
+            Sign Up
           </Link>
         </div>
       </nav>
@@ -152,11 +152,11 @@ export default function LandingPage() {
             </motion.p>
 
             <motion.div variants={fadeUp} className="flex flex-wrap items-center justify-center gap-4">
-              <Link to="/upload" id="hero-get-started" className="btn btn-primary text-base px-7 py-3">
+              <Link to="/signup" id="hero-get-started" className="btn btn-primary text-base px-7 py-3">
                 Get Started Free
                 <ArrowRight size={18} />
               </Link>
-              <Link to="/dashboard" id="hero-explore-demo" className="btn btn-ghost text-base px-7 py-3">
+              <Link to="/login" id="hero-explore-demo" className="btn btn-ghost text-base px-7 py-3">
                 Explore Demo
                 <ChevronRight size={18} />
               </Link>
@@ -344,12 +344,12 @@ export default function LandingPage() {
               Upload your financial data and get AI-powered insights in seconds. No credit card required.
             </p>
             <div className="flex items-center justify-center gap-4">
-              <Link to="/upload" className="btn btn-primary text-base px-8 py-3">
+              <Link to="/signup" className="btn btn-primary text-base px-8 py-3">
                 Start Free Analysis
                 <ArrowRight size={18} />
               </Link>
-              <Link to="/dashboard" className="btn btn-ghost text-base px-8 py-3">
-                View Demo
+              <Link to="/login" className="btn btn-ghost text-base px-8 py-3">
+                Sign In
               </Link>
             </div>
           </motion.div>

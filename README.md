@@ -14,6 +14,7 @@ FinSight AI is an intelligent financial analysis and decision-support web platfo
 - **Predictive Forecasting**: Scikit-learn (`LinearRegression`, `RandomForestRegressor`) time-series projections with chronological train/test splits and MAE, RMSE, and R² evaluation metrics.
 - **Anomaly Detection**: Statistical Z-score, Isolation Forest, duplicate detection, and month-over-month trend-break checks with severity filtering and review tracking.
 - **Executive Reports**: Report preview with AI-generated executive summary and downloadable PDF (ReportLab) and Excel (OpenPyXL) exports.
+- **Account Access**: Email/password sign-up and login with hashed passwords, signed sessions, and authenticated workspace/API access.
 
 ## Project Structure
 
@@ -21,7 +22,7 @@ FinSight AI is an intelligent financial analysis and decision-support web platfo
 FINSIGHT AI/
 ├── backend/
 │   ├── app/
-│   │   ├── api/            # FastAPI routers (upload, dashboard, ai_analyst, forecasting, anomaly, reports)
+│   │   ├── api/            # FastAPI routers (auth, upload, dashboard, ai_analyst, forecasting, anomaly, reports)
 │   │   ├── models/         # SQLAlchemy ORM models
 │   │   ├── services/       # Data processor, calculator, AI service, forecasting, anomaly detection
 │   │   ├── utils/          # In-memory session store
@@ -51,6 +52,7 @@ FINSIGHT AI/
 cd backend
 pip install -r requirements.txt
 # Optional: copy .env.example to .env and add your GROQ_API_KEY
+# Set APP_SECRET_KEY to a unique, secure value before deploying.
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
@@ -62,4 +64,4 @@ npm install --legacy-peer-deps
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-Open `http://127.0.0.1:5173` in your browser, click **Explore Demo** or **Get Started**, and load the built-in 3-year sample financial dataset.
+Open `http://127.0.0.1:5173` in your browser and create an account. Sign in to access the workspace and load the built-in 3-year sample financial dataset.

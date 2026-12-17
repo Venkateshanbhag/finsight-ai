@@ -7,6 +7,12 @@ const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 })
 
+api.interceptors.request.use((config) => {
+  const token = sessionStorage.getItem('finsight-access-token')
+  if (token) config.headers.Authorization = `Bearer ${token}`
+  return config
+})
+
 // Response interceptor for error handling
 api.interceptors.response.use(
   (response) => response,
@@ -17,9 +23,18 @@ api.interceptors.response.use(
       error.message ||
       'An unexpected error occurred'
     console.error('API Error:', message)
-    return Promise.reject(new Error(message))
+    const apiError = new Error(message)
+    apiError.status = error.response?.status
+    return Promise.reject(apiError)
   }
 )
+
+// ==================================================
+// Authentication API
+// ==================================================
+export const register = (data) => api.post('/auth/register', data)
+export const login = (data) => api.post('/auth/login', data)
+export const getCurrentUser = () => api.get('/auth/me')
 
 // ==================================================
 // Upload API
